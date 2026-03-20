@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Autorzy - VOD</title>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron" rel="stylesheet"/>
+</head>
+<body>
+<header>
+    <a href="/libraries-view"><h1>Autorzy</h1></a>
+</header>
+<section>
+    <table>
+        <tr>
+            <th>Imię</th>
+            <th>Nazwisko (zobacz książki)</th>
+        </tr>
+        <tr th:each="a : ${authors}">
+            <td th:text="${a.firstName}"></td>
+            <td>
+                <a th:href="@{/authors-view/{id}/books(id=${a.id})}"
+                   th:text="${a.lastName}"></a>
+            </td>
+        </tr>
+    </table>
+</section>
+</body>
+</html>

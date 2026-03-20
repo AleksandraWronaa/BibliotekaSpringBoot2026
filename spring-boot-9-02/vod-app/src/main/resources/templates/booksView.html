@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Książki - VOD</title>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron" rel="stylesheet"/>
+</head>
+<body>
+<header>
+    <a href="/libraries-view"><h1>Książki</h1></a>
+    <h2 th:text="${title}">Katalog pozycji</h2>
+</header>
+<section>
+    <table>
+        <tr>
+            <th>Tytuł</th>
+            <th>Autor</th>
+            <th>Ocena</th>
+            <th>Dostępność</th>
+        </tr>
+        <tr th:each="b : ${books}">
+            <td th:text="${b.title}"></td>
+            <td>
+                <a th:href="@{/authors-view/{id}/books(id=${b.author.id})}"
+                   th:text="${b.author.firstName} + ' ' + ${b.author.lastName}"></a>
+            </td>
+            <td class="rating" th:text="${b.rating}"></td>
+            <td class="search-container">
+                <a class="search" th:href="@{/webapi/libraries?bookId={id}(id=${b.id})}"></a>
+            </td>
+        </tr>
+    </table>
+</section>
+<footer>
+    <a href="/libraries-view">Powrót do menu głównego</a>
+</footer>
+</body>
+</html>

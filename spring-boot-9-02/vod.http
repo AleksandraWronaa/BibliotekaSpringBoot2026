@@ -1,0 +1,66 @@
+### get all libraries
+    GET http://localhost:8080/webapi/libraries
+
+### get library by id
+GET http://localhost:8080/webapi/libraries/1
+Accept: application/xml
+
+### pobierz biblioteke co nie istnieje
+GET http://localhost:8080/webapi/libraries/999
+
+### Pobierz biblioteki posiadające książkę o ID 1
+GET http://localhost:8080/webapi/libraries?bookId=1
+
+### Dodaj nową bibliotekę
+POST http://localhost:8080/webapi/libraries
+Content-Type: application/json
+
+{
+  "name": "Biblioteka Miejska",
+  "address": "Poznań"
+}
+
+### test walidacji
+POST http://localhost:8080/webapi/libraries
+Content-Type: application/json
+
+{
+  "name": "A",
+  "address": "Krakow"
+}
+
+###test walidacji pl
+POST http://localhost:8080/webapi/libraries
+Content-Type: application/json
+Accept-Language: pl
+
+{
+  "name": "B",
+  "address": "Warszawa"
+}
+
+### dodanie biblioteki co nazwa istnieje
+POST http://localhost:8080/webapi/libraries
+Content-Type: application/json
+Accept-Language: pl
+
+{
+"name": "Biblioteka Narodowa",
+"address": "Krakow"
+}
+
+### get all books
+GET http://localhost:8080/webapi/books
+
+### get books from lib 1
+GET http://localhost:8080/webapi/libraries/1/books
+
+### add book BookDTO
+POST http://localhost:8080/webapi/books
+Content-Type: application/json
+
+{
+  "title": "Nowa Ksiazka DTO",
+  "rating": 4.5,
+  "authorId": 1
+}
